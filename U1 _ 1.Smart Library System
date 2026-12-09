@@ -1,0 +1,135 @@
+#include <iostream>
+#include <string>
+using namespace std;
+
+const int MAX = 10;   // maximum number of books
+
+// Part 1 (display) - show all books with ID and Title
+void displayBooks(int id[], string title[], int n)
+{
+    if (n == 0)
+    {
+        cout << "\nNo books in library.";
+        return;
+    }
+
+    cout << "\n===== LIBRARY BOOKS =====";
+    for (int i = 0; i < n; i++)
+    {
+        cout << "\n\nBook ID: " << id[i];
+        cout << "\nBook Title: " << title[i];
+    }
+}
+
+// Part 2 - search a book by ID
+void searchBook(int id[], string title[], int n)
+{
+    int searchID;
+    cout << "Enter Book ID to search: ";
+    cin >> searchID;
+
+    for (int i = 0; i < n; i++)
+    {
+        if (id[i] == searchID)
+        {
+            cout << "Book Found!";
+            cout << "\nBook ID: " << id[i];
+            cout << "\nBook Title: " << title[i];
+            return;
+        }
+    }
+    cout << "Book Not Found!";
+}
+
+// Part 3 - sort books in ascending order of ID (Bubble Sort)
+void sortBooks(int id[], string title[], int n)
+{
+    if (n < 2)
+    {
+        cout << "Not enough books to sort.";
+        return;
+    }
+
+    for (int i = 0; i < n - 1; i++)
+    {
+        for (int j = 0; j < n - 1 - i; j++)
+        {
+            if (id[j] > id[j + 1])
+            {
+                // swap IDs
+                int tempID = id[j];
+                id[j] = id[j + 1];
+                id[j + 1] = tempID;
+
+                // swap titles too, so each title stays with its ID
+                string tempTitle = title[j];
+                title[j] = title[j + 1];
+                title[j + 1] = tempTitle;
+            }
+        }
+    }
+    cout << "Books sorted by ID (ascending)!";
+}
+
+int main()
+{
+    int id[MAX];
+    string title[MAX];
+    int n = 0;          // current number of books
+    int choice;
+
+    // Part 4 - menu-driven system
+    do
+    {
+        cout << "\n\n===== SMART LIBRARY =====";
+        cout << "\n1. Add Book";
+        cout << "\n2. Display Books";
+        cout << "\n3. Search Book";
+        cout << "\n4. Sort Books by ID";
+        cout << "\n5. Exit";
+        cout << "\nEnter your choice: ";
+        cin >> choice;
+
+        if (choice == 1)
+        {
+            if (n == MAX)
+            {
+                cout << "Library is full!";
+            }
+            else
+            {
+                cout << "Enter Book ID: ";
+                cin >> id[n];
+
+                cout << "Enter Book Title: ";
+                cin.ignore();               // clear leftover newline
+                getline(cin, title[n]);     // allows titles with spaces
+
+                n++;
+                cout << "Book Added!";
+            }
+        }
+        else if (choice == 2)
+        {
+            displayBooks(id, title, n);
+        }
+        else if (choice == 3)
+        {
+            searchBook(id, title, n);
+        }
+        else if (choice == 4)
+        {
+            sortBooks(id, title, n);
+        }
+        else if (choice == 5)
+        {
+            cout << "Thank you!";
+        }
+        else
+        {
+            cout << "Invalid Choice!";
+        }
+    } while (choice != 5);
+
+    return 0;
+}
